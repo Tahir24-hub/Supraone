@@ -8,13 +8,14 @@ resolver = "3"
 authors = [
   "Polyfrost",
   "Polyfrost Contributors",
+  "SUPRA Client Contributors",
 ]
-documentation = "https://github.com/Polyfrost/OneLauncher"
+documentation = "https://github.com/Tahir24-hub/Supraone"
 edition = "2024"
-homepage = "https://polyfrost.org/projects/oneclient"
+homepage = "https://github.com/Tahir24-hub/Supraone"
 license = "GPL-3.0-only"
 readme = "README.md"
-repository = "https://github.com/Polyfrost/OneLauncher"
+repository = "https://github.com/Tahir24-hub/Supraone"
 rust-version = "1.97"
 version = "2.16.1"
 
