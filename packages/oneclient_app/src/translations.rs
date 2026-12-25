@@ -298,7 +298,8 @@ fn parse_translations(bytes: &[u8]) -> Option<HashMap<String, String>> {
     let table: HashMap<String, String> = parsed
         .into_iter()
         .filter_map(|(key, value)| {
-            let value = value.as_str()?.to_string();
+            // Keep the fork's product name consistent even when community translations still use the upstream name.
+            let value = value.as_str()?.replace("OneClient", "SUPRA Client").replace("One Client", "SUPRA Client");
             let english = source.get(&key)?;
             (i18n::arity(english) == i18n::arity(&value)).then_some((key, value))
         })
