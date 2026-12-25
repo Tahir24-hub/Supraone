@@ -48,12 +48,12 @@ jobs:
           '@ | python -
 
       - name: Build SUPRA Client executable
-        run: cargo build --release --bin oneclient_app
+        run: cargo build --release --bin supra_client
 
       - name: Verify executable metadata
         shell: pwsh
         run: |
-          $exe = Resolve-Path "target/release/oneclient_app.exe"
+          $exe = Resolve-Path "target/release/supra_client.exe"
           $info = (Get-Item $exe).VersionInfo
           Write-Host "Executable: $exe"
           Write-Host "Product: $($info.ProductName)"
@@ -64,6 +64,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: SUPRA-Client-Windows-x64
-          path: target/release/oneclient_app.exe
+          path: target/release/supra_client.exe
           if-no-files-found: error
           retention-days: 14
