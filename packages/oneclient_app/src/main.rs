@@ -19,14 +19,14 @@ use oneclient_cli::ipc::{self, Claim, Request};
 use std::cell::Cell;
 use tokio::runtime::Builder;
 
-struct OneClientApp {
+struct SupraClientApp {
     needs_location: bool,
     start_maximized: bool,
     boot_launch: Cell<Option<String>>,
     boot_share: Cell<Option<String>>,
 }
 
-impl App for OneClientApp {
+impl App for SupraClientApp {
     fn render(&self) -> impl IntoElement {
         let needs_location = self.needs_location;
 
@@ -302,7 +302,7 @@ fn main() {
 
     platform::set_main_window_config(move || {
         main_window_config(
-            OneClientApp {
+            SupraClientApp {
                 needs_location: false,
                 start_maximized,
                 boot_launch: Cell::new(None),
@@ -313,7 +313,7 @@ fn main() {
     });
 
     let window_config = main_window_config(
-        OneClientApp {
+        SupraClientApp {
             needs_location,
             start_maximized,
             boot_launch: Cell::new(cli.launch_folder()),
@@ -358,7 +358,7 @@ fn main() {
     launch(launch_config);
 }
 
-fn main_window_config(app: OneClientApp, start_maximized: bool) -> WindowConfig {
+fn main_window_config(app: SupraClientApp, start_maximized: bool) -> WindowConfig {
     let window_config = WindowConfig::new_app(app)
         .with_title(constants::WINDOW_TITLE)
         .with_renderer(platform::renderer())
